@@ -7,8 +7,13 @@ Read `README.md` in this directory for the full mathematics, sources and numeric
 
 Kiselev–Zlatoš (IMRN 2005, arXiv:math/0507129) asked whether data in the critical space H^α
 give global solutions of the inviscid Obukhov model. Cheskidov–Dai–Palasek
-(arXiv:2609.26790, Rem. 1.9(iv), Sept 2026) still list it as open. **It is still open
-after this work.**
+(arXiv:2609.26790, Rem. 1.9(iv), Sept 2026) still list it as open. **Update 2026-12-11:** the files `Obukhov/Astra*.lean` prove in
+Lean that every H^α datum has a unique global solution, for every λ > 1 and α > 0
+(`Obukhov.Astra.KZ_critical`). This is a Lean-verified proof of a statement matching the KZ05
+question; it has not yet been reviewed by experts. See README §17.
+
+**Next steps.** Write the Astra argument as an informal proof, have it read by a mathematician,
+and compare it with KZ05 and CDP26. The rest of this file describes the state before §17.
 
 ## Verified results (Lean 4.24.0, Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`)
 

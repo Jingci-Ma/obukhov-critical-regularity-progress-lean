@@ -18,7 +18,9 @@
       "Obukhov/TerminalLogBounds.lean",
       "Obukhov/TerminalTrace.lean",
       "Obukhov/UndampedMajorant.lean",
-      "Obukhov/UpstreamLogTerminal.lean"
+      "Obukhov/UpstreamLogTerminal.lean",
+      "Obukhov/AstraAngle.lean",
+      "Obukhov/AstraHits.lean"
     ]
   }
 }
