@@ -1,0 +1,7 @@
+Parent 48b433835269d9136d0c831fb96c9b45c66d2e43.
+Lean 4.24.0, Lake 5.0.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Source scan passed; lake --wfail build passed (2579 jobs).
+Scoped audits cover 129 theorem declarations in the nine new modules (126+3);
+only propext, Classical.choice, Quot.sound. Checked cold-ahead tail,
+postflip timing, signed older exposure, and algebraic datum results.
+The undamped majorant result is not a blow-up result for the original ODE.

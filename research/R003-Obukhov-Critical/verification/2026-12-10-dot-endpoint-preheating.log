@@ -1,0 +1,7 @@
+Parent 9580d12fa4c3e2d6a5bbfa536d396d73039478a6.
+Lean 4.24.0, Lake 5.0.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Source scan passed; lake --wfail build passed (2570 jobs).
+Scoped audit of five changed modules passed all 49 theorem declarations and
+the 16 new required entry points, using only propext, Classical.choice,
+Quot.sound. Includes the full geometric endpoint without the square-root
+denominator and the time-shifted preheating bound. No general regularity claim.

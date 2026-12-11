@@ -1,0 +1,35 @@
+# R003 cloud verification, 2026-12-10T16:01:46Z, Stage 9 (capped older wakes and shielding)
+# base commit: 4c17e82dc6db6211429a740565d89c19f8382c59 (branch research/R003-obukhov-critical)
+# lean: Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+# Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7 (built from source; cache host blocked)
+# Source files identical to research/R003-Obukhov-Critical (diff -q on every Obukhov/*.lean, Obukhov.lean, scripts/AuditAxioms.lean, lakefile.toml, lean-toolchain, lake-manifest.json)
+$ lake --wfail build
+# first run after adding Obukhov/Shield.lean (2026-12-10, about 15:49Z):
+✔ [2549/2551] Built Obukhov.Shield (12s)
+✔ [2550/2551] Built Obukhov (2.0s)
+Build completed successfully (2551 jobs).
+# re-run at log time (nothing to rebuild):
+Build completed successfully (2551 jobs).
+$ lake env lean AuditAxioms.lean   # local copy, identical to scripts/AuditAxioms.lean; run about 15:49-15:52Z; 12 new required theorems shown
+Obukhov.pair_energy_capped depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_pointwise depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_region_DP depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_exposure depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_step depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_step_bound depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_two_step depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_then_any depends on [propext, Classical.choice, Quot.sound]
+Obukhov.shield_cap depends on [propext, Classical.choice, Quot.sound]
+Obukhov.shielded_two_step depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_two_step_quarter depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_then_any_quarter depends on [propext, Classical.choice, Quot.sound]
+# helper declarations of Shield.lean in the same run:
+Obukhov.div_sqrt_div_sqrt depends on [propext, Classical.choice, Quot.sound]
+Obukhov.capped_quarter_constants depends on [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 418 theorem declarations.
+$ python scripts/verify.py --project research/R003-Obukhov-Critical --source-only   # from the repository root
+== R003-Obukhov-Critical / source ==
+Source scan passed for explicit sorry, admit, sorryAx and axiom tokens.
+# numerics: python3 numerics/shield.py (numpy, scipy; imports numerics/blocking.py and numerics/collapse.py);
+# it ran in under 2 s, and a run from the repository copy reproduced numerics/shield.out byte for byte.
+# Not run here: the full verify.py pipeline (needs elan, which is not installable in this container); see GitHub Actions.

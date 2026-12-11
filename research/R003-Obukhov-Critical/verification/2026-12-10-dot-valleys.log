@@ -1,0 +1,6 @@
+Parent: a74469da9aeba214aba8a98d06fada4e86d1ad7c (verified dot barrier branch).
+Lean 4.24.0, Lake 5.0.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Repository source scan passed; lake --wfail build succeeded (2557 jobs).
+The repository axiom-audit logic restricted to Obukhov.Valley passed for all 23
+theorem declarations, including generated ones. Only propext, Classical.choice
+and Quot.sound occur. The core barrier modules were audited on the parent.

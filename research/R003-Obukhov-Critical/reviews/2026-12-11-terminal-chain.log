@@ -1,0 +1,56 @@
+# R003 review log: terminal-trace chain (Claude, 2026-12-11, Linux cloud container)
+# Condensed from the full build and audit output. Companion to 2026-12-11-terminal-chain.md.
+$ lean --version
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+$ lake --version
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Mathlib: f897ebcf72cd16f89ab4577d0c826cd14afaafc7 (built from source in this container)
+
+== Run 1: 038f4cd52f9c0bcbda619696e9934fd705b658bc with the line 'import Obukhov.ColdRightNormalization' removed from Obukhov.lean (local edit only)
+$ lake --wfail build
+Build completed successfully (2682 jobs).
+exit 0
+$ lake env lean scripts/AuditAxioms.lean
+Axiom audit passed for 1710 theorem declarations.
+real	15m12.116s
+$ python3 scripts/verify.py --project research/R003-Obukhov-Critical --source-only   (from the repository root)
+Source scan passed for explicit sorry, admit, sorryAx and axiom tokens.
+
+== Run 2: 6af7139d1c42c9f46db58f021cddb934fbefc8c6 (unmodified)
+$ lake --wfail build
+Build completed successfully (2684 jobs).
+exit 0
+$ lake env lean scripts/AuditAxioms.lean
+Axiom audit passed for 1734 theorem declarations.
+real	15m28.385s
+audit exit 0
+$ python3 scripts/verify.py --project research/R003-Obukhov-Critical --source-only   (from the repository root)
+Source scan passed for explicit sorry, admit, sorryAx and axiom tokens.
+scan exit 0
+Selected audit lines (headline theorems):
+Obukhov.exists_terminal_coordinate_trace depends on [propext, Classical.choice, Quot.sound]
+Obukhov.no_physical_terminal_defect depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_terminal_trace_no_defect depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_bounded_terminal_trace depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_bounded_positive_terminal_trace depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_eventually_nonpositive_terminal_trace depends on [propext, Classical.choice, Quot.sound]
+Obukhov.terminal_trace_and_sign_flip_obstruction depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_typeI_negPart depends on [propext, Classical.choice, Quot.sound]
+Obukhov.exists_typeI_negPart_violation depends on [propext, Classical.choice, Quot.sound]
+Obukhov.exists_loglog_negPart_violation depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_cofinal_terminal_return_budget depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_cofinal_quiet_terminal_cuts depends on [propext, Classical.choice, Quot.sound]
+Obukhov.nonextendible_cold_terminal_cut_round_trip depends on [propext, Classical.choice, Quot.sound]
+Obukhov.cold_receiver_alone_does_not_bound_effective_excess depends on [propext, Classical.choice, Quot.sound]
+Obukhov.coldRight_saturated_window_bound depends on [propext, Classical.choice, Quot.sound]
+Obukhov.coldRight_normalization_tendsto_zero depends on [propext, Classical.choice, Quot.sound]
+
+== Run 3 (integration, build only): 6af7139 plus Obukhov/Tail.lean from f542badd651d947e81dafefbe9ad00ab2f1670ba, 'import Obukhov.Tail' appended to Obukhov.lean (local edit only)
+$ lake --wfail build
+✔ [2683/2685] Built Obukhov.Tail (6.5s)
+Build completed successfully (2685 jobs).
+exit 0
+
+== GitHub Actions (cited, not run here)
+run 48697946904 (push, 6af7139): success; R003 job log: 'Build completed successfully (2684 jobs).', 'Axiom audit passed for 1734 theorem declarations.'
+runs on pushes from eb34b25 to 038f4cd failed, e.g. 48619637575 and 48693860742: no such file or directory ... Obukhov/OlderPlateauEnergy.lean

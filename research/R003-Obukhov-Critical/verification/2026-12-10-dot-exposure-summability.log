@@ -1,0 +1,7 @@
+Parent 929a81780c57d6cf7a8777fda7008e93d934f0d0.
+Lean 4.24.0, Lake 5.0.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Repository source scan passed and lake --wfail build succeeded (2563 jobs).
+The repository audit logic checked the three new modules ExposurePhysical,
+WindowSeries, and ExposureSummability: 16 theorem declarations, including all
+8 new required entry points, with only propext, Classical.choice, Quot.sound.
+The sparse-dip example and permanently negative-tail estimate remain paper proofs.

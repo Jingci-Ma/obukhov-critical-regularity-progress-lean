@@ -1,0 +1,12 @@
+name = "obukhov_critical"
+version = "0.1.0"
+defaultTargets = ["Obukhov"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.24.0"
+git = "https://github.com/leanprover-community/mathlib4.git"
+
+[[lean_lib]]
+name = "Obukhov"

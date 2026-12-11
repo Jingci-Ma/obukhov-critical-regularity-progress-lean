@@ -1,0 +1,38 @@
+# R003 verification log: merge of Mark's terminal-trace chain (Claude, 2026-12-11, Linux cloud container)
+# Condensed from the full build and audit output.
+$ lean --version
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+$ lake --version
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Mathlib: f897ebcf72cd16f89ab4577d0c826cd14afaafc7 (built from source in this container)
+
+== Tree: 57db3ba11dae33a42f5ea852ad27ac1c61bd51a5 = merge 81424bb7bf5fd5c18afd3099f7cff0efb320d0d8 of de5955ce9660650dbab6ffc1eb74a3776e090f09 (this branch) and 6af7139d1c42c9f46db58f021cddb934fbefc8c6 (Mark's chain), plus the required-name and cache-source change
+Checked out unmodified in a separate worktree. The build is incremental: every module was up to date from earlier builds of the same sources in this container, except the root module.
+$ lake --wfail build
+✔ [2684/2685] Built Obukhov (14s)
+Build completed successfully (2685 jobs).
+real	0m20.731s
+build exit 0
+$ lake env lean scripts/AuditAxioms.lean
+Axiom audit passed for 1753 theorem declarations.
+real	15m26.818s
+audit exit 0
+Required names in scripts/AuditAxioms.lean: 258 (no duplicates)
+$ python3 scripts/verify.py --project research/R003-Obukhov-Critical --source-only   (from the repository root)
+Source scan passed for explicit sorry, admit, sorryAx and axiom tokens.
+scan exit 0
+Selected audit lines:
+Obukhov.tail_growth depends on [propext, Classical.choice, Quot.sound]
+Obukhov.norm_sq_le_of_exposure depends on [propext, Classical.choice, Quot.sound]
+Obukhov.barrier_global depends on [propext, Classical.choice, Quot.sound]
+Obukhov.cubic_valleys_global depends on [propext, Classical.choice, Quot.sound]
+Obukhov.exists_terminal_coordinate_trace depends on [propext, Classical.choice, Quot.sound]
+Obukhov.no_physical_terminal_defect depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_terminal_trace_no_defect depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_bounded_terminal_trace depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_bounded_positive_terminal_trace depends on [propext, Classical.choice, Quot.sound]
+Obukhov.extend_of_eventually_nonpositive_terminal_trace depends on [propext, Classical.choice, Quot.sound]
+Obukhov.terminal_trace_and_sign_flip_obstruction depends on [propext, Classical.choice, Quot.sound]
+Obukhov.exists_loglog_negPart_violation depends on [propext, Classical.choice, Quot.sound]
+Obukhov.nonextendible_cold_terminal_cut_round_trip depends on [propext, Classical.choice, Quot.sound]
+Obukhov.cold_receiver_alone_does_not_bound_effective_excess depends on [propext, Classical.choice, Quot.sound]

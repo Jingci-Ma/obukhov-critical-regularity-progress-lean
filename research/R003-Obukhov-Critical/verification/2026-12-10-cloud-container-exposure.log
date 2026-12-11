@@ -1,0 +1,23 @@
+# R003 cloud verification, 2026-12-10T08:01:32Z, Stage 6 (angle bounds for one front step)
+# lean: Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+# Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7 (built from source; cache host blocked)
+# Source files identical to research/R003-Obukhov-Critical (diff -r checked)
+$ lake --wfail build
+# first run after adding Obukhov/Exposure.lean (07:58Z):
+✔ [2546/2548] Built Obukhov.Exposure (9.4s)
+✔ [2547/2548] Built Obukhov (1.9s)
+Build completed successfully (2548 jobs).
+# re-run at log time (nothing to rebuild):
+Build completed successfully (2548 jobs).
+$ lake env lean AuditAxioms.lean   # local copy, identical to scripts/AuditAxioms.lean; 10 new required theorems shown
+Obukhov.ahead_le depends on [propext, Classical.choice, Quot.sound]
+Obukhov.pair_angle depends on [propext, Classical.choice, Quot.sound]
+Obukhov.ignition_growth depends on [propext, Classical.choice, Quot.sound]
+Obukhov.tip_angle depends on [propext, Classical.choice, Quot.sound]
+Obukhov.tip_exposure depends on [propext, Classical.choice, Quot.sound]
+Obukhov.front_growth depends on [propext, Classical.choice, Quot.sound]
+Obukhov.tip_exposure_sharp depends on [propext, Classical.choice, Quot.sound]
+Obukhov.tip_exposure_zero depends on [propext, Classical.choice, Quot.sound]
+Obukhov.pair_exposure depends on [propext, Classical.choice, Quot.sound]
+Obukhov.pair_energy depends on [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 319 theorem declarations.

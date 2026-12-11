@@ -1,0 +1,12 @@
+L=  8 rtol=1e-08 status=0 peak=9.209264e+00 log(peak)/L=0.278 t_peak/sqrt(L)=1.5369 argmax k-m=6 sign=+1 final=1.2450
+L=  8 rtol=1e-11 status=0 peak=9.223509e+00 log(peak)/L=0.278 t_peak/sqrt(L)=1.5402 argmax k-m=6 sign=+1 final=1.2450
+L= 16 rtol=1e-08 status=0 peak=1.506447e+02 log(peak)/L=0.313 t_peak/sqrt(L)=1.3500 argmax k-m=14 sign=+1 final=1.1157
+L= 16 rtol=1e-11 status=0 peak=1.510984e+02 log(peak)/L=0.314 t_peak/sqrt(L)=1.3496 argmax k-m=14 sign=+1 final=1.1157
+L= 24 rtol=1e-08 status=0 peak=1.607335e+03 log(peak)/L=0.308 t_peak/sqrt(L)=1.3348 argmax k-m=22 sign=+1 final=1.1110
+L= 24 rtol=1e-11 status=0 peak=1.605735e+03 log(peak)/L=0.308 t_peak/sqrt(L)=1.3348 argmax k-m=22 sign=+1 final=1.1110
+L= 32 rtol=1e-08 status=0 peak=1.922826e+04 log(peak)/L=0.308 t_peak/sqrt(L)=1.3335 argmax k-m=31 sign=-1 final=1.1392
+L= 32 rtol=1e-11 status=0 peak=1.931063e+04 log(peak)/L=0.308 t_peak/sqrt(L)=1.3335 argmax k-m=31 sign=-1 final=1.1392
+L= 48 rtol=1e-08 status=0 peak=1.409681e+06 log(peak)/L=0.295 t_peak/sqrt(L)=1.3333 argmax k-m=46 sign=-1 final=1.1872
+L= 48 rtol=1e-11 status=0 peak=1.410509e+06 log(peak)/L=0.295 t_peak/sqrt(L)=1.3333 argmax k-m=46 sign=-1 final=1.1872
+L= 64 rtol=1e-08 status=0 peak=6.204257e+07 log(peak)/L=0.280 t_peak/sqrt(L)=1.3333 argmax k-m=61 sign=-1 final=1.2193
+L= 64 rtol=1e-11 status=0 peak=6.208513e+07 log(peak)/L=0.280 t_peak/sqrt(L)=1.3333 argmax k-m=61 sign=-1 final=1.2193

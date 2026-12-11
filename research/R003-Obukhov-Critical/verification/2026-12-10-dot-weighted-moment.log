@@ -1,0 +1,8 @@
+Parent b05ca685bd8dd81695af7e8c987ddc20eb6b3fe1.
+Lean 4.24.0, Lake 5.0.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Repository source scan passed; lake --wfail build succeeded (2566 jobs).
+Repository axiom-audit logic scoped to WeightedMoment, WeightedExposureBridge
+and WeightedRegularity passed 35 theorem declarations, including generated
+ones and all 11 new required entry points. Only propext, Classical.choice,
+Quot.sound. Endpoint, squared-window strengthening and separating example
+remain paper arguments.

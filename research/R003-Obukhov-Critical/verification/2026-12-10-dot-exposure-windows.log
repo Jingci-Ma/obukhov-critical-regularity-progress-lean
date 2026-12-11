@@ -1,0 +1,7 @@
+Parent 0bb99573bf59fada568f19210032447640f34f30.
+Lean 4.24.0, Lake 5.0.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Repo source scan passed; lake --wfail build succeeded (2560 jobs).
+The repository axiom-audit logic audited the six theorem declarations of
+Obukhov.ExposureWindows, including both public theorems and all generated and
+private theorem declarations. Only propext, Classical.choice, Quot.sound.
+Parent modules were audited separately; the paper note is not Lean proof.

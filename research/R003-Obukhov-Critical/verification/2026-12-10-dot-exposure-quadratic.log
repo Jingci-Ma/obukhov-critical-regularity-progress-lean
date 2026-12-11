@@ -1,0 +1,7 @@
+Parent: 87e9fc19168278fb397c9ab47324fb35b578af95.
+Lean 4.24.0, Lake 5.0.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Repository source scan passed; lake --wfail build succeeded (2559 jobs).
+The repository axiom-audit logic audited all declarations owned by the changed
+modules ExposureContinuation, Valley, and QuadraticValley, including 75 theorems.
+Allowlist: propext, Classical.choice, Quot.sound. All 15 newly registered entry
+points were checked. Unchanged modules were not re-audited in this scoped run.

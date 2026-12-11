@@ -1,0 +1,20 @@
+# R003 cloud verification, 2026-12-10T06:54:50Z, Stage 5 (Lyapunov functional, tail-energy flux)
+# lean: Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+# Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7 (built from source; cache host blocked)
+# Source files identical to research/R003-Obukhov-Critical (diff -r checked)
+$ lake --wfail build
+✔ [2545/2547] Built Obukhov.Lyapunov (8.3s)
+✔ [2546/2547] Built Obukhov (2.3s)
+Build completed successfully (2547 jobs).
+$ lake env lean scripts/AuditAxioms.lean
+Obukhov.obukhov_uniform depends on [propext, Classical.choice, Quot.sound]
+Obukhov.inner_wmul_F depends on [propext, Classical.choice, Quot.sound]
+Obukhov.lyap_le depends on [propext, Classical.choice, Quot.sound]
+Obukhov.tail_energy_deriv depends on [propext, Classical.choice, Quot.sound]
+Obukhov.finset_bound depends on [propext, Classical.choice, Quot.sound]
+Obukhov.runLen_le depends on [propext, Classical.choice, Quot.sound]
+Obukhov.inner_tail_F depends on [propext, Classical.choice, Quot.sound]
+Obukhov.tail_energy_le depends on [propext, Classical.choice, Quot.sound]
+Obukhov.uniform_bound depends on [propext, Classical.choice, Quot.sound]
+Obukhov.site_bound depends on [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 244 theorem declarations.

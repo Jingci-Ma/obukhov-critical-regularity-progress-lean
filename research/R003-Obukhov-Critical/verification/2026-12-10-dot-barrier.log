@@ -1,0 +1,8 @@
+Baseline: 7cf6c7c19635b053038fe60603eaaacc7058090b
+Lean 4.24.0; Lake 5.0.0; Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Source scan passed for explicit sorry, admit, sorryAx and axiom tokens.
+lake --wfail build: success (2554 jobs).
+The repository axiom-audit logic restricted to Obukhov.Barrier and Obukhov.BarrierKZ
+passed for 38 theorem declarations, including generated ones and all four public
+theorems. Every declaration uses only propext, Classical.choice, Quot.sound.
+The Stage 10 baseline had already passed the complete repository audit.

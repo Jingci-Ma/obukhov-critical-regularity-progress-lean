@@ -1,0 +1,8 @@
+Parent 32b64c885f255f7320a83453453715e188ff9891.
+Lean 4.24.0, Lake 5.0.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Source scan passed; lake --wfail build passed (2596 jobs).
+Scoped audits of new/changed modules: 63 + 19 theorem declarations,
+with only propext, Classical.choice, Quot.sound. Includes even the
+critical coefficient with an additive constant, the cold variable
+front and summable preactivation flux. This does not exclude all
+finite-time unboundedness.

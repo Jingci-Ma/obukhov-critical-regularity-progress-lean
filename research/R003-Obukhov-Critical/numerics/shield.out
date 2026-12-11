@@ -1,0 +1,69 @@
+Consecutive tip phases (mu = 1/4).  cap1, cap2: largest older wake / R0 while the tip is >= 1/5 of its
+start (phase 1, phase 2); D0/R0 of phase 1 at its start; shield: Z_{k-1}(b) + mu^2 V^2/q2 over R0(2);
+new/v1: two-step ratio; bound/v1: the Lean bound of the applicable mu = 1/4 instance (- if none).
+
+== A: boundary older wake, f=0.0001
+   k  D0/R0(1)   cap1    cap2   shield     V/v1     w0/v1     new/v1   bound/v1  lemma
+    2        60      60 0.00729  0.00776     1.86  2.29e-03  5.324e-02  6.016e+00  second
+    3  1.47e-05 0.00729    33.1       36   0.0287  7.92e-05  5.139e-02  6.415e+00  first
+    4      33.1    33.1  0.0222   0.0267     1.79  4.21e-02  7.524e-01  9.666e+01  second
+    5  0.000352  0.0222    2.22     7.28     0.42  5.99e-03  4.464e-01  1.077e+02  first
+    6      2.22    2.22     0.1    0.202     1.06  4.53e-02  6.827e-01  1.040e+02  second
+
+== B: interior older wake, f=0.0001
+   k  D0/R0(1)   cap1    cap2   shield     V/v1     w0/v1     new/v1   bound/v1  lemma
+    6       0.6   0.619   0.922     1.92    0.053  6.73e-04  2.403e-02        nan  -
+    7     0.922   0.922   0.775     1.62    0.454  1.57e-02  3.430e-01        nan  -
+
+== C: comb, f=0.0001
+   k  D0/R0(1)   cap1    cap2   shield     V/v1     w0/v1     new/v1   bound/v1  lemma
+    8        60      60  0.0431   0.0766     1.63  2.20e-03  5.356e-02  5.816e+00  second
+    9    0.0018  0.0431    21.8     23.1   0.0329  9.80e-05  4.804e-02  6.954e+00  first
+   10      21.8    21.8  0.0908    0.158     1.46  3.84e-02  6.805e-01  8.823e+01  second
+   11    0.0148  0.0908    1.73     3.72    0.465  8.10e-03  4.258e-01  1.204e+02  first
+
+== D: no wake, f=0.0001
+   k  D0/R0(1)   cap1    cap2   shield     V/v1     w0/v1     new/v1   bound/v1  lemma
+    4         0   0.294   0.474    0.687   0.0162  7.59e-04  1.195e-02        nan  -
+
+== A: boundary older wake, f=1e-06
+   k  D0/R0(1)   cap1    cap2   shield     V/v1     w0/v1     new/v1   bound/v1  lemma
+    2        60      60 0.00704  0.00749     1.79  2.29e-05  5.353e-04  8.522e-01  second
+    3  1.33e-05 0.00704 2.99e+03 2.99e+03 0.000298  5.63e-07  5.918e-04  8.582e-01  first
+    4  2.99e+03 2.99e+03 0.00217  0.00249     1.98  4.29e-02  7.766e-01  9.862e+01  second
+    5  2.79e-07 0.00217    2.49     43.8    0.391  5.06e-03  4.428e-01  9.941e+01  first
+    6      2.49    2.49  0.0828    0.143     1.13  4.56e-02  6.982e-01  1.047e+02  second
+
+== B: interior older wake, f=1e-06
+   k  D0/R0(1)   cap1    cap2   shield     V/v1     w0/v1     new/v1   bound/v1  lemma
+    6       0.6   0.619   0.444    0.867  0.00311  7.43e-06  2.638e-04        nan  -
+    7     0.444   0.444    4.42     5.79   0.0849  9.43e-04  9.112e-02        nan  -
+    8      4.42    4.42   0.132    0.375     1.07  6.56e-02  8.573e-01  1.502e+02  second
+
+== C: comb, f=1e-06
+   k  D0/R0(1)   cap1    cap2   shield     V/v1     w0/v1     new/v1   bound/v1  lemma
+    8        60      60  0.0495    0.136     1.36  2.17e-05  5.374e-04  8.495e-01  second
+    9   0.00302  0.0495 1.08e+03 1.08e+03 0.000396  7.51e-07  6.452e-04  8.730e-01  first
+   10  1.08e+03 1.08e+03  0.0725    0.115     1.63  3.95e-02  7.131e-01  9.090e+01  second
+   11   0.00725  0.0725     1.9     4.02    0.438  6.91e-03  4.163e-01  1.115e+02  first
+   12       1.9     1.9   0.134    0.356     0.95  4.30e-02  6.422e-01  9.876e+01  second
+
+== D: no wake, f=1e-06
+   k  D0/R0(1)   cap1    cap2   shield     V/v1     w0/v1     new/v1   bound/v1  lemma
+    4         0   0.292  0.0799    0.139  0.00501  1.95e-05  4.778e-04  8.444e-01  second
+    5    0.0118  0.0799    7.02     8.76   0.0954  5.06e-04  1.184e-01  1.852e+01  first
+    6      7.02    7.02   0.105    0.203     1.24  4.07e-02  6.744e-01  9.345e+01  second
+    7    0.0286   0.105    1.46     3.49    0.543  1.19e-02  4.857e-01  1.501e+02  first
+
+All runs (multi-step A-D and 12 random runs): 55 consecutive pairs.
+  sign hypotheses of capped_two_step: 32; of capped_then_any: 29
+  covered by capped_two_step_quarter (cap2 <= 0.15): 14
+  covered by capped_then_any_quarter (cap1 <= 0.15): 10
+  covered by at least one of them: 24
+    multi-step runs A-D: 29 pairs, 29 with the sign hypotheses, 24 covered
+    random runs: 26 pairs, 3 with the sign hypotheses, 0 covered
+  a priori by shielded_two_step at the same constants: 9
+  Stage 8 two_step_quarter (D0 <= V/200, for comparison): 7
+  violations of the Lean bounds on covered pairs: 0
+  caps observed (sorted, first 20): 0.00217 0.00217 0.00704 0.00704 0.00729 0.00729 0.0222 0.0222 0.0431 0.0431 0.0495 0.0495 0.0725 0.0725 0.0799 0.0799 0.0828 0.0908 0.0908 0.1
+  uncovered pairs: 31; their min(cap1, cap2): 0.619 0.775 0.294 0.444 0.444 -2.45 -11 0.627 -3.34 0.272 1.75 0.568 -0.7 0.0432 -13.3 0.0293 -1.2 0.0447 1.66 0.106 0.975 0.0246 -0.575 0.0723 0.319 0.72 -259 -0.427 -1.13 -0.0198 5.77

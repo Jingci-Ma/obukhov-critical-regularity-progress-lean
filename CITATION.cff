@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Lean formalization of progress on critical-space regularity for the inviscid Obukhov model"
+type: software
+authors:
+  - family-names: Ma
+    given-names: Jingci
+abstract: >-
+  An informal side project. Lean 4 proofs, numerical experiments and written arguments on the question of Kiselev and Zlatos,
+  still open, whether every datum in the critical space H^alpha gives a global solution of the inviscid
+  Obukhov dyadic model. The question is not resolved here. The mathematics, the Lean proofs, the
+  numerical experiments and most of the text were produced by AI agents, Claude (Anthropic) and ChatGPT
+  (OpenAI). Jingci Ma directed the work: chose the problem and the directions the agents pursued, set
+  the verification rules and decided what the release contains. Lean checks the formal statements. No mathematician
+  has reviewed the work.
+repository-code: "https://github.com/Jingci-Ma/obukhov-critical-regularity-progress-lean"
+license: Apache-2.0
+keywords:
+  - Obukhov model
+  - dyadic models
+  - critical space
+  - global regularity
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - AI-generated mathematics

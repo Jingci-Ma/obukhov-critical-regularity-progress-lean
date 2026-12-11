@@ -1,0 +1,24 @@
+{
+  "mathlib": {
+    "rev": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "cache_sources": [
+      "Obukhov/Basic.lean",
+      "Obukhov/Comparison.lean",
+      "Obukhov/Global.lean",
+      "Obukhov/SelfSimilar.lean",
+      "Obukhov/Exposure.lean",
+      "Obukhov/Valley.lean",
+      "Obukhov/AdjacentDebtJensen.lean",
+      "Obukhov/ExactConeMaxima.lean",
+      "Obukhov/FlipSuccessorFirstHit.lean",
+      "Obukhov/NormalizedTailMaxima.lean",
+      "Obukhov/PhysicalSaturation.lean",
+      "Obukhov/PositiveTerminalTrace.lean",
+      "Obukhov/PureNegativeTerminalFlux.lean",
+      "Obukhov/TerminalLogBounds.lean",
+      "Obukhov/TerminalTrace.lean",
+      "Obukhov/UndampedMajorant.lean",
+      "Obukhov/UpstreamLogTerminal.lean"
+    ]
+  }
+}

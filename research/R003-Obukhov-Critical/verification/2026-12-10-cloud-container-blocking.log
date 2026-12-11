@@ -1,0 +1,27 @@
+# R003 cloud verification, 2026-12-10T09:06:56Z, Stage 7 (blocked tips: the older-wake factor has no a priori bound)
+# base commit: b2d472350fc8e5271e14fe90abcca20e91964157 (branch research/R003-obukhov-critical)
+# lean: Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+# Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7 (built from source; cache host blocked)
+# Source files identical to research/R003-Obukhov-Critical (diff -q on every Obukhov/*.lean, Obukhov.lean, scripts/AuditAxioms.lean, lakefile.toml, lean-toolchain, lake-manifest.json)
+$ lake --wfail build
+# first run after adding Obukhov/Blocking.lean:
+✔ [2547/2549] Built Obukhov.Blocking (13s)
+✔ [2548/2549] Built Obukhov (2.0s)
+Build completed successfully (2549 jobs).
+# re-run at log time (nothing to rebuild):
+Build completed successfully (2549 jobs).
+$ lake env lean AuditAxioms.lean   # local copy, identical to scripts/AuditAxioms.lean; 7 new required theorems shown
+Obukhov.tail_zero depends on [propext, Classical.choice, Quot.sound]
+Obukhov.blocked_tip depends on [propext, Classical.choice, Quot.sound]
+Obukhov.exposure_unbounded depends on [propext, Classical.choice, Quot.sound]
+Obukhov.step_cap depends on [propext, Classical.choice, Quot.sound]
+Obukhov.wake_le depends on [propext, Classical.choice, Quot.sound]
+Obukhov.older_angle depends on [propext, Classical.choice, Quot.sound]
+Obukhov.older_exposure depends on [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 348 theorem declarations.
+$ python scripts/verify.py --project research/R003-Obukhov-Critical --source-only   # from the repository root
+== R003-Obukhov-Critical / source ==
+Source scan passed for explicit sorry, admit, sorryAx and axiom tokens.
+# numerics: python3 numerics/blocking.py PART for PART in block lower multi fronts random (numpy, scipy);
+# each part ran in under 5 s and a second run reproduced every numerics/blocking_PART.out byte for byte.
+# Not run here: the full verify.py pipeline (needs elan, which is not installable in this container); see GitHub Actions.

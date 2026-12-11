@@ -1,0 +1,41 @@
+# R003 cloud verification, 2026-12-10T18:06:28Z, Stage 11 (tail growth through negative exposure; long-chain and critical-fuel numerics)
+# base commit: 7cf6c7c19635b053038fe60603eaaacc7058090b (branch research/R003-obukhov-critical)
+# lean: Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+# Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7 (built from source; cache host blocked)
+# Source files identical to research/R003-Obukhov-Critical (diff -q on every Obukhov/*.lean, Obukhov.lean, scripts/AuditAxioms.lean, lakefile.toml, lean-toolchain, lake-manifest.json)
+$ lake --wfail build
+# first run after adding Obukhov/Tail.lean (2026-12-10, finished about 17:24Z):
+✔ [2551/2553] Built Obukhov.Tail (6.2s)
+✔ [2552/2553] Built Obukhov (1.8s)
+Build completed successfully (2553 jobs).
+# re-run at log time (nothing to rebuild):
+Build completed successfully (2553 jobs).
+$ lake env lean AuditAxioms.lean   # local copy, identical to scripts/AuditAxioms.lean; run about 17:25-17:28Z; 8 new required theorems shown
+Obukhov.sq_le_tail depends on [propext, Classical.choice, Quot.sound]
+Obukhov.tail_growth depends on [propext, Classical.choice, Quot.sound]
+Obukhov.site_exposure_bound depends on [propext, Classical.choice, Quot.sound]
+Obukhov.geom_sum_mul_one_sub depends on [propext, Classical.choice, Quot.sound]
+Obukhov.geom_sum_le_inv depends on [propext, Classical.choice, Quot.sound]
+Obukhov.sum_tailWt_le depends on [propext, Classical.choice, Quot.sound]
+Obukhov.sum_tail_le depends on [propext, Classical.choice, Quot.sound]
+Obukhov.norm_sq_le_of_exposure depends on [propext, Classical.choice, Quot.sound]
+# helper declarations generated for Tail.lean in the same run:
+Obukhov.norm_sq_le_of_exposure._proof_1_1 depends on [propext, Quot.sound]
+Obukhov.norm_sq_le_of_exposure._simp_1_2 depends on [propext]
+Obukhov.norm_sq_le_of_exposure._simp_1_3 depends on [propext]
+Obukhov.norm_sq_le_of_exposure._simp_1_4 depends on [propext]
+Obukhov.norm_sq_le_of_exposure._simp_1_5 depends on [propext]
+Obukhov.norm_sq_le_of_exposure._simp_1_6 depends on [propext]
+Obukhov.norm_sq_le_of_exposure._simp_1_7 depends on [propext, Classical.choice, Quot.sound]
+Obukhov.norm_sq_le_of_exposure._simp_1_8 depends on [propext]
+Obukhov.sum_tailWt_le._proof_1_1 depends on [propext, Quot.sound]
+Obukhov.sum_tailWt_le._proof_1_2 depends on [propext, Quot.sound]
+Obukhov.sum_tailWt_le._proof_1_3 depends on [propext, Quot.sound]
+Axiom audit passed for 455 theorem declarations.
+$ python scripts/verify.py --project research/R003-Obukhov-Critical --source-only   # from the repository root
+== R003-Obukhov-Critical / source ==
+Source scan passed for explicit sorry, admit, sorryAx and axiom tokens.
+# numerics: python3 numerics/chain.py (about 20 s) and python3 numerics/critical.py pow 1.0 300 | pow 0.6 300 | pow 0.75 200 | geo 0.95 200
+# (1.5-3.6 min each; numpy, scipy; they import numerics/blocking.py, numerics/collapse.py, numerics/shield.py and numerics/sharp.py).
+# A second run reproduced numerics/chain.out (from a fresh copy of the folder) and the four numerics/critical_*.out files byte for byte.
+# Not run here: the full verify.py pipeline (needs elan, which is not installable in this container); see GitHub Actions.

@@ -1,0 +1,7 @@
+Parent 1949bede565351d14efae10e7991e5f3ddb56c04.
+Lean 4.24.0, Lake 5.0.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Source scan passed; lake --wfail build passed (2583 jobs).
+Scoped audit for TypeIWindow, TypeIExclusion, TerminalLogBounds, and
+ColdBackwardProfile passed 52 theorem declarations and the registered entry
+points, with only propext, Classical.choice, Quot.sound. No claim that all
+finite-time blow-up is excluded.
