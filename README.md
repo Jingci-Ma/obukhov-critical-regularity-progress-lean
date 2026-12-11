@@ -68,8 +68,8 @@ audit for 1753 theorem declarations, 258 of them required by name.
   same mechanism gives global existence and uniqueness for deterministic data at the critical endpoint s = 1. It does
   not give their uniform bounds. The endpoint statement is not in their paper; no wider literature search was made
   for it.
-- So a finite-time breakdown, if there is one, must start from a datum whose coordinates are all negative from some
-  shell on.
+- Before the global result above, this was the strongest statement here: a finite-time breakdown could only start
+  from a datum whose coordinates are all negative from some shell on.
 
 **Other global results**
 - If every run of consecutive negative coordinates of the datum has length at most L, the solution also obeys
@@ -99,6 +99,10 @@ audit for 1753 theorem declarations, 258 of them required by name.
   happens, so it does not give large growth within a fixed time window.
 
 **Continuation criteria and necessary conditions for a breakdown at a time T (0 < μ < 1)**
+
+These results were proved before the global result above, as conditions that a breakdown would have to meet. The
+global result shows that no breakdown occurs; they remain correct as stated, and the Astra proof builds on several
+of them.
 - A bound on the negative exposures ∫₀ᵀ (Z_j)⁻ that is uniform in j bounds the critical norm on [0, T]
   (`tail_growth`, `norm_sq_le_of_exposure`). A bounded norm gives continuation (`extend_of_preterminal_norm_bound`).
 - Every coordinate has a limit as t → T (`exists_terminal_coordinate_trace`). The physically weighted coordinates
@@ -129,8 +133,8 @@ under hypotheses that the numerics check only after the fact.
   a bound on the positive part of the terminal trace, or a bound on the negative exposures uniform in j. The Astra
   proof rules out a nonextendible solution directly (`extend_critical`); it does not prove the second bound.
 
-The simplest data that none of the global results above covers are negative tails without deep valleys, such as
-Z_n(0) = −(n+1)^{−p} with p > 1/2. They lie in H^α but in no smoother space. Nothing here constructs a blow-up either.
+- Before the Astra files, the simplest data that no global result here covered were negative tails without deep
+  valleys, such as Z_n(0) = −(n+1)^{−p} with p > 1/2. The global result covers them.
 
 ## Numerical evidence (not proofs)
 
@@ -142,7 +146,8 @@ Z_n(0) = −(n+1)^{−p} with p > 1/2. They lie in H^α but in no smoother space
   0.16 (shell 86) and rose only to 0.18 by shell 194. For p = 1 it fell to about 0.073 and kept decreasing. These are
   observations from three runs, not a trend for all p. No finite-time blow-up appeared in any run.
 
-This weakly suggests global regularity. It does not prove it. The experiments are in
+These runs predate the Lean proof and are consistent with the global well-posedness proved there (see the global
+result above). The experiments are in
 `research/R003-Obukhov-Critical/numerics/`, with their outputs.
 
 ## Verify
@@ -213,9 +218,8 @@ It is an informal project, and most of the work took place on 10 and 11 December
   10 independent extension" through "Relative physical tail at the remaining-time scale". Its branches were committed
   from Jingci Ma's account. Exact model versions for the Dot runs were not verified. ChatGPT also reviewed drafts of
   this release, and its corrections are included.
-- **ChatGPT (6.3 Astra, per Mark)** wrote the 12 files `Obukhov/Astra*.lean`, which prove global well-posedness
-  for all critical data on top of the terminal-trace results. "6.3 Astra" is Jingci Ma's name for the model; the
-  exact model version was not verified. Claude checked the statements against the definitions and the
+- **ChatGPT 6.3 Astra** wrote the 12 files `Obukhov/Astra*.lean`, which prove global well-posedness for all
+  critical data on top of the terminal-trace results. Claude checked the statements against the definitions and the
   Kiselev–Zlatoš question, rebuilt them from source and ran the axiom audit; no person has reviewed the argument.
 - **OpenAI Codex** produced a separate proof of the nonnegative-shell result, which is not included in this release.
 
