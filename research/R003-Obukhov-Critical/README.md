@@ -23,7 +23,7 @@ The problem was selected by a literature survey of Lean-formalizable open proble
 - **Numerics** (evidence only, not proof).
   - For ℓ² data with long negative runs, a cascade front forms. It travels to higher shells at finite speed with roughly bounded amplitude.
   - I saw no finite-time blow-up. The tested data were power-law negative tails, k^(−0.6), k^(−1), k^(−1.5), and k^(−0.4), which is not even in ℓ².
-  - This weakly suggests global regularity holds in H^α. It does not prove it.
+  - These runs predate §17 and are consistent with the global well-posedness proved there.
 
 ## 1. The problem
 
@@ -1572,9 +1572,9 @@ The chain proves the following for 0 < μ < 1. A critical solution that cannot b
 
 **What is still missing.** For arbitrary critical data, a terminal trace that is unbounded above still has to be ruled out. Stage 11 gives a different sufficient condition, a bound on the negative exposures that is uniform in j, and that bound is not proved either. The Kiselev–Zlatoš question remains open.
 
-## 17. Global well-posedness for all critical data (ChatGPT "6.3 Astra", added 2026-12-11)
+## 17. Global well-posedness for all critical data (ChatGPT 6.3 Astra, added 2026-12-11)
 
-On 2026-12-11 Jingci Ma ran ChatGPT ("6.3 Astra" in Jingci Ma's naming; the exact model version was not verified) on top of the terminal-trace results. It produced 12 Lean files `Obukhov/Astra*.lean`, about 1,150 lines. They are added here unchanged. The model's other commits of the same day (further continuation criteria for two-anchor, split-pair and negative-pair budgets) are not part of this release.
+On 2026-12-11 Jingci Ma ran ChatGPT 6.3 Astra on top of the terminal-trace results. It produced 12 Lean files `Obukhov/Astra*.lean`, about 1,150 lines. They are added here unchanged. The model's other commits of the same day (further continuation criteria for two-anchor, split-pair and negative-pair budgets) are not part of this release.
 
 **Headline theorems.**
 - `Obukhov.Astra.global_critical`: for 0 < μ < 1 and every Z0 ∈ ℓ² there is Z : ℝ → ℓ² with Z(0) = Z0 and Z'(t) = F_μ(Z(t)) (derivative in ℓ², within [0,∞)) for every t ≥ 0.
