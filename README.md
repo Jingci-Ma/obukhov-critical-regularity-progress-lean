@@ -86,14 +86,18 @@ audit for 1753 theorem declarations, 258 of them required by name.
 **Continuation criteria and necessary conditions for a breakdown at a time T (0 < μ < 1)**
 - A bound on the negative exposures ∫₀ᵀ (Z_j)⁻ that is uniform in j bounds the critical norm on [0, T]
   (`tail_growth`, `norm_sq_le_of_exposure`). A bounded norm gives continuation (`extend_of_preterminal_norm_bound`).
-- Every coordinate has a limit as t → T, and no physical energy is lost at T (`exists_terminal_coordinate_trace`,
-  `no_physical_terminal_defect`).
-- The solution continues past T if this terminal trace has any one of four properties: it is in ℓ², it is bounded,
-  it is bounded above, or it is eventually ≤ 0. The theorems are `extend_of_terminal_trace_no_defect`,
-  `extend_of_bounded_terminal_trace`, `extend_of_bounded_positive_terminal_trace` and
-  `extend_of_eventually_nonpositive_terminal_trace`.
-- So a breakdown needs a terminal trace that is unbounded above. It also needs shells arbitrarily far out that flip
-  from negative to positive arbitrarily close to T (`terminal_trace_and_sign_flip_obstruction`).
+- Every coordinate has a limit as t → T (`exists_terminal_coordinate_trace`). The physically weighted coordinates
+  μ^{n/2} Z_n converge coordinatewise to an element of ℓ² (`exists_terminal_physical_trace`), and for 0 < μ < 1 no physical energy is
+  lost at T (`no_physical_terminal_defect`).
+- The solution continues past T if the terminal trace is bounded above
+  (`extend_of_bounded_positive_terminal_trace`). Three special cases also have their own theorems: the
+  trace is bounded (`extend_of_bounded_terminal_trace`), it is eventually ≤ 0
+  (`extend_of_eventually_nonpositive_terminal_trace`), or it is in ℓ² and carries the physical energy of the datum
+  (`extend_of_terminal_trace_no_defect`).
+- So a breakdown needs a terminal trace that is unbounded above (contrapositive of
+  `extend_of_bounded_positive_terminal_trace`). The theorem `terminal_trace_and_sign_flip_obstruction` states, for a
+  solution that cannot be continued past T, that the trace is unbounded in absolute value and that shells arbitrarily
+  far out flip from negative to positive arbitrarily close to T.
 - At a breakdown, the negative parts must also violate a Type-I rate and, for small enough constants, a log-log rate
   (`extend_of_typeI_negPart`, `exists_loglog_negPart_violation`).
 - An explicit global solution shows that coldness and angular concentration alone cannot give a datum-independent
@@ -115,8 +119,11 @@ Z_n(0) = −(n+1)^{−p} with p > 1/2. They lie in H^α but in no smoother space
 
 - A single negative run of length L with unit critical norm reaches a critical norm of about e^{0.3L} (L ≤ 64). So
   the norm can grow a great deal before it decays.
-- Take slowly decaying data, which lie in H^α but in no smoother space. Along chains of up to 300 shells their critical
-  norm keeps growing, and no finite-time blow-up appears.
+- Finite truncations (μ = 1/4, 200 or 300 shells) were run with negative power-law tails, which lie in H^α but in no
+  smoother space, and unit critical norm. The critical norm was recorded each time the front flipped a shell. For
+  p = 0.6 it fell from 0.35 to 0.31 (shell 57) and then rose to 0.55 by shell 294. For p = 0.75 it fell from 0.34 to
+  0.16 (shell 86) and rose only to 0.18 by shell 194. For p = 1 it fell to about 0.073 and kept decreasing. These are
+  observations from three runs, not a trend for all p. No finite-time blow-up appeared in any run.
 
 This weakly suggests global regularity. It does not prove it. The experiments are in
 `research/R003-Obukhov-Critical/numerics/`, with their outputs.

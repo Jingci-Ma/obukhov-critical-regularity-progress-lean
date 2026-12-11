@@ -7,12 +7,13 @@ The problem was selected by a literature survey of Lean-formalizable open proble
 ## 0. Bottom line
 
 - **The open question is not solved.** Kiselev and Zlatoš (2005) asked whether data in the critical space H^α (H^1 in their normalization) give global solutions, and that question remains open. Nothing here claims otherwise.
-- **New partial result, machine-checked.**
+- **Main global result (merged 2026-12-11, section "Stage 10 independent extension").** If the datum has nonnegative coordinates arbitrarily far out (for every N there is a K ≥ N with Z_K(0) ≥ 0), the solution exists for all t ≥ 0 and is unique (`barrier_global`, `barrier_global_unique`; in the original variables `obukhov_KZ_global_nonneg_shells`). It contains the existence and uniqueness part of the Stage 1 result below, but not its norm bound. So a finite-time breakdown, if there is one, must start from a datum whose coordinates are all negative from some shell on. The repository's front README lists the current results; the rest of this section is the Stage 1 summary of 2026-12-10.
+- **Stage 1 partial result, machine-checked.**
   - **Statement.** If every run of consecutive negative coordinates of the initial datum has length at most L, then the H^α solution exists for all time. It is unique. Its H^α norm obeys an explicit bound.
   - **Scope.** It holds for every λ > 1 and α > 0 (λ^α ≥ 1 in the Lean statement).
   - **Special cases.** Nonnegative data (L = 0), data with finitely many negative coordinates, and data with no two adjacent negative coordinates (L = 1).
   - **Sign convention.** Signs are those of Cheskidov–Dai–Palasek. Kiselev–Zlatoš use u_j = −X_{j+1}: the opposite sign, with shells numbered from 0. In their convention, read "positive" for "negative".
-- **Consequence for the open question.** A finite-time blow-up from H^α data, if one exists, must start from data with arbitrarily long runs of negative coordinates. In particular it needs infinitely many negative coordinates.
+- **Consequence for the open question (Stage 1).** A finite-time blow-up from H^α data, if one exists, must start from data with arbitrarily long runs of negative coordinates. In particular it needs infinitely many negative coordinates. The nonnegative-shell result above sharpens this: the negative coordinates must fill a whole tail.
 - **Lean status at Stage 1** (historical record of 2026-12-10; the project has grown since, and the repository's front README gives the current state). 7 files, about 1,150 lines.
   - `lake --wfail build` is clean (2543 jobs).
   - There is no `sorry`, `admit` or `axiom`.
@@ -124,7 +125,7 @@ Scripts: `numerics/obuk.py` (RK45 Galerkin truncation, energy Σμ^k Z_k² conse
 - **Build.** `lake --wfail build` succeeded with 2544 jobs, after deleting the Obukhov build outputs. Lean 4.24.0, Mathlib `f897ebcf…`. The cloud container built Mathlib from source, because the cache host is blocked.
 - **Axioms.** `scripts/AuditAxioms.lean` checks every declaration in the `Obukhov` modules, including private and generated ones, and 28 required core theorems. It passed for 128 theorem declarations, all within [propext, Classical.choice, Quot.sound]. See `verification/2026-12-10-cloud-container.log`. The full `scripts/verify.py` pipeline is pending in GitHub Actions.
 - **Correspondence check.**
-  - `Xrhs` with ρ = λ^α is CDP (85) with Lean index k standing for shell k+1, and the k = 0 term handles X_0 = 0. With α = 1 and X = −u, it is KZ05 (1.3) index for index.
+  - `Xrhs` with ρ = λ^α is CDP (85) with Lean index k standing for shell k+1, and the k = 0 term handles X_0 = 0. With α = 1 and Lean's x = −u, it is KZ05 (1.3) index for index, since Lean numbers shells from 0 as KZ05 do. In the shell numbering of CDP this reads u_j = −X_{j+1}.
   - `Hnorm2` is CDP's H^α norm (their indices start at 1).
   - `NegRunBound` encodes "maximal negative runs have length ≤ L", counting the fixed zero shell as nonnegative.
   - All hypotheses appear in the theorem statements; nothing is assumed silently.
