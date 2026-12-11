@@ -181,7 +181,6 @@ It is an informal project, and most of the work took place on 10 and 11 December
     which carries one of them. The Codex proof is not included in this release.
   - Pinned Lean 4.24.0 and this Mathlib revision, and required a checkpoint on its own branch after every stage and
     records that keep verification runs that were executed apart from runs that are only cited.
-  - Limited this release to this project, in English, without later work, and had drafts reviewed by ChatGPT.
 - **Claude Code with Claude Opus 5.5 (Anthropic)**, working in a Linux cloud container, prepared the survey and wrote
   Stages 1–11 of the project README: the arguments, the Lean proofs and the numerical experiments (Python with NumPy
   and SciPy). It also wrote the reviews in `reviews/`, the verification logs of its own runs, and most of this page.
