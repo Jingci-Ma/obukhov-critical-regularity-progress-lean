@@ -5,7 +5,9 @@ open Lean
 
 -- Core results of R003. Double-backtick names must resolve when this file is elaborated.
 run_cmd do
-  let required := #[``Obukhov.obukhov_global, ``Obukhov.global_existence, ``Obukhov.unique,
+  let required := #[
+    ``Obukhov.Astra.phase_exposure, ``Obukhov.Astra.make_windows, ``Obukhov.Astra.older_cap, ``Obukhov.Astra.no_ordered_records, ``Obukhov.Astra.sign_step, ``Obukhov.Astra.propagate, ``Obukhov.Astra.transfer_step, ``Obukhov.Astra.no_cascade, ``Obukhov.Astra.actual_suffix, ``Obukhov.Astra.extend_critical, ``Obukhov.Astra.global_critical, ``Obukhov.Astra.wellposed_critical, ``Obukhov.Astra.KZ_critical,
+    ``Obukhov.obukhov_global, ``Obukhov.global_existence, ``Obukhov.unique,
     ``Obukhov.Xrhs_rescale, ``Obukhov.inner_F, ``Obukhov.inner_F_le, ``Obukhov.coord_le,
     ``Obukhov.coord_nonneg, ``Obukhov.coord_bound, ``Obukhov.run_bound, ``Obukhov.l2_bound,
     ``Obukhov.exists_cut_sol, ``Obukhov.cut_lipschitz, ``Obukhov.F_lip, ``Obukhov.F_smul,

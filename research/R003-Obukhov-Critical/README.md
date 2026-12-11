@@ -6,7 +6,7 @@ The problem was selected by a literature survey of Lean-formalizable open proble
 
 ## 0. Bottom line
 
-- **The open question is not solved.** Kiselev and Zlatoš (2005) asked whether data in the critical space H^α (H^1 in their normalization) give global solutions, and that question remains open. Nothing here claims otherwise.
+- **Update 2026-12-11: Lean-verified global well-posedness for all critical data (§17).** Kiselev and Zlatoš (2005) asked whether data in the critical space H^α (H^1 in their normalization) give global solutions. The files `Obukhov/Astra*.lean` prove in Lean that every H^α datum, for every λ > 1 and α > 0, has a unique global Kiselev–Zlatoš solution (`Obukhov.Astra.KZ_critical`). This is a Lean-verified proof of a statement matching the KZ05 critical question; it has not yet been reviewed by experts. The bullets below describe the earlier results.
 - **Main global result (merged 2026-12-11, section "Stage 10 independent extension").** If the datum has nonnegative coordinates arbitrarily far out (for every N there is a K ≥ N with Z_K(0) ≥ 0), the solution exists for all t ≥ 0 and is unique (`barrier_global`, `barrier_global_unique`; in the original variables `obukhov_KZ_global_nonneg_shells`). It contains the existence and uniqueness part of the Stage 1 result below, but not its norm bound. So a finite-time breakdown, if there is one, must start from a datum whose coordinates are all negative from some shell on. The repository's front README lists the current results; the rest of this section is the Stage 1 summary of 2026-12-10.
 - **Stage 1 partial result, machine-checked.**
   - **Statement.** If every run of consecutive negative coordinates of the initial datum has length at most L, then the H^α solution exists for all time. It is unique. Its H^α norm obeys an explicit bound.
@@ -1571,3 +1571,19 @@ On 2026-12-11 Mark chose to merge the chain into this branch. The chain is `rese
 The chain proves the following for 0 < μ < 1. A critical solution that cannot be continued past T has a terminal coordinate trace, and the trace loses no physical energy. The trace is unbounded above, and remote shells flip from negative to positive arbitrarily close to T. Conversely, an upper bound on the positive part of the trace gives continuation (`extend_of_bounded_positive_terminal_trace`).
 
 **What is still missing.** For arbitrary critical data, a terminal trace that is unbounded above still has to be ruled out. Stage 11 gives a different sufficient condition, a bound on the negative exposures that is uniform in j, and that bound is not proved either. The Kiselev–Zlatoš question remains open.
+
+## 17. Global well-posedness for all critical data (ChatGPT "6.3 Astra", added 2026-12-11)
+
+On 2026-12-11 Jingci Ma ran ChatGPT ("6.3 Astra" in Jingci Ma's naming; the exact model version was not verified) on top of the terminal-trace results. It produced 12 Lean files `Obukhov/Astra*.lean`, about 1,150 lines. They are added here unchanged. The model's other commits of the same day (further continuation criteria for two-anchor, split-pair and negative-pair budgets) are not part of this release.
+
+**Headline theorems.**
+- `Obukhov.Astra.global_critical`: for 0 < μ < 1 and every Z0 ∈ ℓ² there is Z : ℝ → ℓ² with Z(0) = Z0 and Z'(t) = F_μ(Z(t)) (derivative in ℓ², within [0,∞)) for every t ≥ 0.
+- `Obukhov.Astra.wellposed_critical`: the same, plus uniqueness among all such solutions.
+- `Obukhov.Astra.KZ_critical`: for ρ = λ^α > 1 and every X0 ∈ H^α (Σ ρ^{2(k+1)} X0_k² < ∞) there is X with X(0) = X0 that is a Kiselev–Zlatoš solution (`KZSol`: X ∈ C([0,T]; H^α) and every coordinate equation holds) on every [0,T]; any other such global solution with the same datum equals X for t ≥ 0.
+- `Obukhov.Astra.extend_critical` is the key step: every solution on a half-open interval [0,T) extends past T, with no sign or decay hypothesis.
+
+**Statement check (Claude, 2026-12-11).** The Astra files use `L2`, `F`, `prev`, `Xrhs`, `Hnorm2`, `KZSol` and `IsPreterminalSolution` as defined in the files already in this repository, and they do not modify any existing file. The data hypothesis is only membership in H^α. The parameter range is all λ > 1 and α > 0. The solution notion is the strong one of §5, and uniqueness holds among all solutions of that kind. Sign convention and shell indexing are those of §1 and §5. A scan found no `sorry`, `admit`, `axiom`, `native_decide`, `extern`, `implemented_by` or custom elaborator; the only options set are two `maxHeartbeats` values. The proof of `KZ_critical` uses 403 project declarations in 50 files.
+
+**Verification.** Executed in a Linux cloud container with Lean 4.24.0 and Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` built from source, before the files were copied here: `lake --wfail build` passed, and `scripts/AuditAxioms.lean` passed; `global_critical`, `wellposed_critical` and `KZ_critical` depend only on `propext`, `Classical.choice` and `Quot.sound`. For this repository, the GitHub Actions run on the commit that adds the files is the record; the root README gives its counts.
+
+**What is not done.** No mathematician has read the Astra argument, and there is no written informal proof yet. It should be written up and checked against Kiselev–Zlatoš and Cheskidov–Dai–Palasek by experts before it is described as a solution of their question. Sections 0–16 are kept as written; where they say the question is open, they describe the state before this section.

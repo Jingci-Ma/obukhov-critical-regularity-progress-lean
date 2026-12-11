@@ -3,9 +3,11 @@
 [![Lean verification](https://github.com/Jingci-Ma/obukhov-critical-regularity-progress-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Jingci-Ma/obukhov-critical-regularity-progress-lean/actions/workflows/lean.yml)
 
 This is an informal side project. It collects Lean 4 proofs, numerical experiments and written arguments about one
-open question, produced by AI agents under the direction of Jingci Ma. **The question is not resolved here.** The
-Lean results are partial answers, continuation criteria and necessary conditions that any breakdown would have to
-meet. No mathematician has reviewed the work. See [How this was made](#how-this-was-made).
+open question, produced by AI agents under the direction of Jingci Ma. **Update, 11 December 2026:** the repository
+now contains a Lean-verified proof of a statement matching the Kiselev–Zlatoš critical question: every datum in the
+critical space gives a unique global solution (`KZ_critical`, see below). It has not yet been reviewed by experts,
+and nobody has yet written the argument out as an informal proof. The earlier Lean results (partial answers,
+continuation criteria and necessary conditions) are kept below. No mathematician has reviewed the work. See [How this was made](#how-this-was-made).
 
 ## The question
 
@@ -42,7 +44,20 @@ this on every push to this repository, and the badge at the top shows the latest
 it here on 11 December 2026: the source scan, a build with warnings treated as errors (2685 jobs) and the axiom
 audit for 1753 theorem declarations, 258 of them required by name.
 
-**Main result: nonnegative coordinates far out give a unique global solution**
+**Global well-posedness for all critical data (added 11 December 2026, not yet reviewed by experts)**
+- For every λ > 1 and α > 0 and every datum X(0) ∈ H^α there is a solution that is a Kiselev–Zlatoš solution in
+  C([0, T]; H^α) on every [0, T], and any other such global solution with the same datum coincides with it for all
+  t ≥ 0 (`Obukhov.Astra.KZ_critical`). There is no hypothesis on the datum beyond membership in H^α.
+- In the rescaled variables: for 0 < μ < 1 and every Z(0) ∈ ℓ² there is a unique Z : [0, ∞) → ℓ² that is
+  differentiable in ℓ² and solves Z' = F_μ(Z) (`global_critical`, `wellposed_critical`).
+- The key step is `extend_critical`: every solution on a half-open interval [0, T) extends past T, with no sign or
+  decay hypothesis. It combines the terminal-trace results below with new arguments in `Obukhov/Astra*.lean`.
+- The definitions these statements use (`L2`, `F`, `Xrhs`, `Hnorm2`, `KZSol`) are the ones used by every other result
+  on this page; they were not changed. The proofs were written by ChatGPT (see [How this was made](#how-this-was-made)).
+  Lean checks the statements as written. Whether they match the question as Kiselev and Zlatoš meant it is a
+  judgment made in this repository's review, recorded in `research/R003-Obukhov-Critical/README.md` §17.
+
+**Earlier main result: nonnegative coordinates far out give a unique global solution**
 - Suppose the datum has nonnegative coordinates arbitrarily far out: for every N there is a K ≥ N with Z_K(0) ≥ 0.
   Then the solution exists for all t ≥ 0 and is unique (`barrier_global`, `barrier_global_unique`). The same holds in
   the original variables, for the Kiselev–Zlatoš notion of solution in C([0, T]; H^α)
@@ -108,9 +123,11 @@ under hypotheses that the numerics check only after the fact.
 
 ## What is still missing
 
-Either of two bounds would settle global regularity, and neither is proved:
-- the positive part of the terminal trace is bounded, for every critical solution on a finite maximal interval;
-- the negative exposures are bounded uniformly in j.
+- Expert review of the global result above, and a written informal proof of it. Until then it should be read as a
+  machine-checked claim, not as an accepted theorem.
+- Before the Astra files were added, this section said that either of two bounds would settle global regularity:
+  a bound on the positive part of the terminal trace, or a bound on the negative exposures uniform in j. The Astra
+  proof rules out a nonextendible solution directly (`extend_critical`); it does not prove the second bound.
 
 The simplest data that none of the global results above covers are negative tails without deep valleys, such as
 Z_n(0) = −(n+1)^{−p} with p > 1/2. They lie in H^α but in no smoother space. Nothing here constructs a blow-up either.
@@ -196,6 +213,10 @@ It is an informal project, and most of the work took place on 10 and 11 December
   10 independent extension" through "Relative physical tail at the remaining-time scale". Its branches were committed
   from Jingci Ma's account. Exact model versions for the Dot runs were not verified. ChatGPT also reviewed drafts of
   this release, and its corrections are included.
+- **ChatGPT (6.3 Astra, per Mark)** wrote the 12 files `Obukhov/Astra*.lean`, which prove global well-posedness
+  for all critical data on top of the terminal-trace results. "6.3 Astra" is Jingci Ma's name for the model; the
+  exact model version was not verified. Claude checked the statements against the definitions and the
+  Kiselev–Zlatoš question, rebuilt them from source and ran the axiom audit; no person has reviewed the argument.
 - **OpenAI Codex** produced a separate proof of the nonnegative-shell result, which is not included in this release.
 
 **The working loop**
@@ -216,6 +237,7 @@ It is an informal project, and most of the work took place on 10 and 11 December
 | Every Lean theorem is proved and uses only `propext`, `Classical.choice` and `Quot.sound` | Lean, on every push to this repository (GitHub Actions) |
 | A Lean statement says what the prose claims | The agents only (project README §5 and the reviews) |
 | The paper proofs in `notes/` and the conditional estimates of Stages 6–10 | The agents only |
+| `KZ_critical` matches the Kiselev–Zlatoš critical question | Claude only (project README §17); no expert yet |
 | Literature and novelty comments | The agents only, against the papers they name |
 | Numerical experiments | Not checked independently; scripts and outputs are in `numerics/` |
 
