@@ -1,13 +1,13 @@
 # R003 handoff — inviscid Obukhov model, critical space H^α
 
-Checkpoint date: 2026-12-11 (Stage 11: long chains, tail growth through negative exposure, critical-fuel numerics; reviews of Mark's barrier branches on 2026-12-10 and of the terminal-trace chain on 2026-12-11; Mark's chain merged into this branch at `81424bb` on 2026-12-11). Branch: `research/R003-obukhov-critical` (PR #3, not merged).
+Checkpoint date: 2026-12-11 (Stage 11: long chains, tail growth through negative exposure, critical-fuel numerics; reviews of Mark's barrier branches on 2026-12-10 and of the terminal-trace chain on 2026-12-11; Mark's chain merged into this branch at `81424bb` on 2026-12-11). In the development repository: branch `research/R003-obukhov-critical` (PR #3, not merged).
 Read `README.md` in this directory for the full mathematics, sources and numerics.
 
 ## Question
 
 Kiselev–Zlatoš (IMRN 2005, arXiv:math/0507129) asked whether data in the critical space H^α
 give global solutions of the inviscid Obukhov model. Cheskidov–Dai–Palasek
-(arXiv:2609.26790, Rem. 1.9(iv), Sept 2026) still list it as open. **Update 2026-12-11:** the files `Obukhov/Astra*.lean` prove in
+(arXiv:2609.26790, Rem. 1.9(iv), Sept 2026) listed it as open. **Update 2026-12-11:** the files `Obukhov/Astra*.lean` prove in
 Lean that every H^α datum has a unique global solution, for every λ > 1 and α > 0
 (`Obukhov.Astra.KZ_critical`). This is a Lean-verified proof of a statement matching the KZ05
 question; it has not yet been reviewed by experts. See README §17.
@@ -195,6 +195,8 @@ Numerics (Python 3, numpy and scipy): `python numerics/front.py 0.25 0.6 600 60`
 - **Representation of H^α.** In Lean, H^α is represented through the explicit ℓ² isometry (`Hnorm2_eq`), not as a separate Mathlib Sobolev space.
 
 ## Recommended next steps
+
+The items below were written before README §17. Item 0 (Review of 2026-12-11) is superseded by `extend_critical`. Item 5 is now the main next step, together with expert review of `notes/AstraGlobalSketch.md`.
 
 0. (Review of 2026-12-11) Rule out a terminal trace that is unbounded above. It suffices to prove sup_k max(v_k, 0) < ∞ for every critical solution on a finite maximal interval (`extend_of_bounded_positive_terminal_trace` on Mark's chain).
    - Combine Stage 11's forward tail bound (negative exposure) with the chain's backward return budget (positive exposure).

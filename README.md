@@ -2,13 +2,15 @@
 
 [![Lean verification](https://github.com/Jingci-Ma/obukhov-critical-regularity-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Jingci-Ma/obukhov-critical-regularity-lean/actions/workflows/lean.yml)
 
-This is an informal side project. It collects Lean 4 proofs, numerical experiments and written arguments about one
-open question, produced by AI agents under the direction of Jingci Ma. **Update, 11 December 2026:** the repository
-now contains a Lean-verified proof of global existence and uniqueness for every datum in the critical space
-(`KZ_critical`, see below), a statement matching the Kiselev–Zlatoš question. It has not yet been reviewed by experts,
-and the only informal account of the argument is a sketch written by an agent from the Lean source
-([`notes/AstraGlobalSketch.md`](research/R003-Obukhov-Critical/notes/AstraGlobalSketch.md)). The earlier Lean results (partial answers,
-continuation criteria and necessary conditions) are kept below. No mathematician has reviewed the work. See [How this was made](#how-this-was-made).
+This repository contains a Lean 4 proof that the inviscid Obukhov dyadic model admits a unique global solution for
+every initial datum in the critical space H^α. This is the critical endpoint posed by Kiselev and Zlatoš. The formal
+proof has been checked in Lean and has not yet undergone independent expert review.
+
+The main theorem is `Obukhov.Astra.KZ_critical` (below). A step-by-step sketch of the argument, mapped to the Lean
+lemmas, is in [`notes/AstraGlobalSketch.md`](research/R003-Obukhov-Critical/notes/AstraGlobalSketch.md). The repository
+also keeps the earlier Lean results (partial answers, continuation criteria and necessary conditions), the numerical
+experiments and the written records. The work was produced by AI agents under the direction of Jingci Ma; see
+[How this was made](#how-this-was-made).
 
 ## The question
 
@@ -17,15 +19,15 @@ The inviscid Obukhov dyadic model, in the form used by Cheskidov, Dai and Palase
 X_n' = N_n^α X_{n+1}² − N_{n−1}^α X_{n−1} X_n,  n ≥ 1,  X_0 = 0,  N_n = λ^n,  λ > 1,  α > 0.
 
 Its critical space is H^α, with ‖X‖²_{H^α} = Σ_{n≥1} N_n^{2α} X_n². Kiselev and Zlatoš (IMRN 2005,
-arXiv:math/0507129) asked whether every datum in H^α gives a global solution. Cheskidov, Dai and Palasek
-(Remark 1.9(iv)) still list the question as open.
+arXiv:math/0507129) asked whether every datum in H^α gives a global solution. Cheskidov, Dai, and Palasek listed the
+endpoint as open in their September 2026 preprint (Remark 1.9(iv)).
 
 With Z_n = N_n^α X_n the model becomes
 
 Z_n' = μ Z_{n+1}² − Z_{n−1} Z_n,  n ≥ 1,  Z_0 = 0,  on ℓ², with μ = λ^{−2α} ∈ (0, 1).
 
 The physical energy Σ μ^n Z_n² is conserved, and the critical norm of X is the ℓ² norm of Z. Data with nonnegative
-coordinates give global solutions; the difficulty is negative coordinates.
+coordinates were already known to give global solutions; the difficulty lies in negative coordinates.
 
 **Conventions.**
 - Signs and shell numbers on this page follow Cheskidov, Dai and Palasek. Shells start at n = 1, and X_0 = Z_0 = 0 is
@@ -45,7 +47,7 @@ this on every push to this repository, and the badge at the top shows the latest
 it here on 11 December 2026: the source scan, a build with warnings treated as errors (2697 jobs) and the axiom
 audit for 1875 theorem declarations, 271 of them required by name, including the global result below.
 
-**Global well-posedness for all critical data (added 11 December 2026, not yet reviewed by experts)**
+**Global well-posedness for all critical data (added 11 December 2026)**
 - For every λ > 1 and α > 0 and every datum X(0) ∈ H^α there is a solution that is a Kiselev–Zlatoš solution in
   C([0, T]; H^α) on every [0, T], and any other such global solution with the same datum coincides with it for all
   t ≥ 0 (`Obukhov.Astra.KZ_critical`). There is no hypothesis on the datum beyond membership in H^α.
@@ -54,9 +56,10 @@ audit for 1875 theorem declarations, 271 of them required by name, including the
 - The key step is `extend_critical`: every solution on a half-open interval [0, T) extends past T, with no sign or
   decay hypothesis. It combines the terminal-trace results below with new arguments in `Obukhov/Astra*.lean`.
 - The definitions these statements use (`L2`, `F`, `Xrhs`, `Hnorm2`, `KZSol`) are the ones used by every other result
-  on this page; they were not changed. The proofs were written by OpenAI Codex (6.3 Astra) (see [How this was made](#how-this-was-made)).
-  Lean checks the statements as written. Whether they match the question as Kiselev and Zlatoš meant it is a
-  judgment made in this repository's review, recorded in `research/R003-Obukhov-Critical/README.md` §17.
+  on this page; they were not changed. The proofs were written by OpenAI Codex (model 6.3 Astra); see
+  [How this was made](#how-this-was-made).
+- Lean checks the statements as written. Their match with the Kiselev–Zlatoš question (equation, H^α norm, notion of
+  solution, parameter range) was checked against the paper by the agents; see `research/R003-Obukhov-Critical/README.md` §17.
 
 **Earlier main result: nonnegative coordinates far out give a unique global solution**
 - Suppose the datum has nonnegative coordinates arbitrarily far out: for every N there is a K ≥ N with Z_K(0) ≥ 0.
@@ -128,15 +131,10 @@ under hypotheses that the numerics check only after the fact.
 
 ## What is still missing
 
-- Expert review of the global result above, and a full informal proof of it written by a person. A step-by-step
-  sketch mapped to the Lean lemmas is in [`notes/AstraGlobalSketch.md`](research/R003-Obukhov-Critical/notes/AstraGlobalSketch.md). Until then it should be read as a
-  machine-checked claim, not as an accepted theorem.
-- Before the Astra files were added, this section said that either of two bounds would settle global regularity:
-  a bound on the positive part of the terminal trace, or a bound on the negative exposures uniform in j. The Astra
-  proof rules out a nonextendible solution directly (`extend_critical`); it does not prove the second bound.
-
-- Before the Astra files, the simplest data that no global result here covered were negative tails without deep
-  valleys, such as Z_n(0) = −(n+1)^{−p} with p > 1/2. The global result covers them.
+- Expert review of the global result above, and a full informal proof written by a person.
+- A bound on the positive part of the terminal trace, or on the negative exposures uniformly in j. Before the Astra
+  files, either would have given global regularity. They are no longer needed for it: the Astra proof rules out a
+  nonextendible solution directly (`extend_critical`) and proves neither bound.
 
 ## Numerical evidence (not proofs)
 
@@ -145,7 +143,7 @@ under hypotheses that the numerics check only after the fact.
 - Finite truncations (μ = 1/4, 200 or 300 shells) were run with negative power-law tails, which lie in H^α but in no
   smoother space, and unit critical norm. The critical norm was recorded each time the front flipped a shell. For
   p = 0.6 it fell from 0.35 to 0.31 (shell 57) and then rose to 0.55 by shell 294. For p = 0.75 it fell from 0.34 to
-  0.16 (shell 86) and rose only to 0.18 by shell 194. For p = 1 it fell to about 0.073 and kept decreasing. These are
+  0.16 (shell 86) and rose only to 0.18 by shell 194. For p = 1, after an early transient, it declined to about 0.073. These are
   observations from three runs, not a trend for all p. No finite-time blow-up appeared in any run.
 
 These runs predate the Lean proof and are consistent with the global well-posedness proved there (see the global
@@ -178,7 +176,7 @@ pipeline on every push (`.github/workflows/lean.yml`).
 | --- | --- |
 | [research/R003-Obukhov-Critical/README.md](research/R003-Obukhov-Critical/README.md) | Full record, stage by stage: statements, proofs, numerics, literature notes |
 | [research/R003-Obukhov-Critical/HANDOFF.md](research/R003-Obukhov-Critical/HANDOFF.md) | Summary of verified results, limitations and next steps |
-| `research/R003-Obukhov-Critical/Obukhov/` | Lean sources (142 modules) |
+| `research/R003-Obukhov-Critical/Obukhov/` | Lean sources (154 modules) |
 | `research/R003-Obukhov-Critical/scripts/` | The axiom audit and five auxiliary audit scripts |
 | `research/R003-Obukhov-Critical/numerics/` | Python experiments and their outputs |
 | `research/R003-Obukhov-Critical/notes/` | Arguments not yet formalized |
@@ -203,13 +201,12 @@ pipeline on every push (`.github/workflows/lean.yml`).
 >
 > — Jingci Ma
 
-It is an informal project, and most of the work took place on 10 and 11 December 2026.
+This is an informal side project, and most of the work took place on 10 and 11 December 2026.
 
 **Who did what**
 - **Jingci Ma** made the decisions above; the agents wrote the mathematics and the Lean code. Other decisions:
-  - Ran ChatGPT and OpenAI Codex on separate branches, in parallel with Claude's later stages. They produced two
-    independent Lean proofs of the nonnegative-shell result. After Claude's review, Jingci Ma merged the ChatGPT chain,
-    which carries one of them. That earlier Codex proof is not included; later Codex work (the Astra files below) is.
+  - Ran ChatGPT and OpenAI Codex on separate branches, in parallel with Claude's later stages. After Claude's review,
+    Jingci Ma merged the ChatGPT chain.
   - Pinned Lean 4.24.0 and this Mathlib revision, and required a checkpoint on its own branch after every stage and
     records that keep verification runs that were executed apart from runs that are only cited.
 - **Claude Code with Claude Opus 5.5 (Anthropic)**, working in a Linux cloud container, prepared the survey and wrote
@@ -220,9 +217,9 @@ It is an informal project, and most of the work took place on 10 and 11 December
   10 independent extension" through "Relative physical tail at the remaining-time scale". Its branches were committed
   from Jingci Ma's account. Exact model versions for the Dot runs were not verified. ChatGPT also reviewed drafts of
   this release, and its corrections are included.
-- **OpenAI Codex (6.3 Astra)** wrote the 12 files `Obukhov/Astra*.lean`, which prove global well-posedness for all
+- **OpenAI Codex (model 6.3 Astra)** wrote the 12 files `Obukhov/Astra*.lean`, which prove global well-posedness for all
   critical data on top of the terminal-trace results. Claude checked the statements against the definitions and the
-  Kiselev–Zlatoš question, rebuilt them from source and ran the axiom audit; no person has reviewed the argument.
+  Kiselev–Zlatoš question, rebuilt them from source and ran the axiom audit.
 - **OpenAI Codex**, in an earlier and separate run, produced an independent proof of the nonnegative-shell result
   (nonnegative coordinates arbitrarily far out). That proof is not included; the ChatGPT proof of the same result is.
   It is a different piece of work from the Astra files above, which are included.
@@ -245,7 +242,7 @@ It is an informal project, and most of the work took place on 10 and 11 December
 | Every Lean theorem is proved and uses only `propext`, `Classical.choice` and `Quot.sound` | Lean, on every push to this repository (GitHub Actions) |
 | A Lean statement says what the prose claims | The agents only (project README §5 and the reviews) |
 | The paper proofs in `notes/` and the conditional estimates of Stages 6–10 | The agents only |
-| `KZ_critical` matches the Kiselev–Zlatoš critical question | Claude only (project README §17); no expert yet |
+| `KZ_critical` matches the Kiselev–Zlatoš critical question | Claude and ChatGPT (Dot), against the paper (project README §17); no expert yet |
 | Literature and novelty comments | The agents only, against the papers they name |
 | Numerical experiments | Not checked independently; scripts and outputs are in `numerics/` |
 
@@ -266,7 +263,7 @@ It is an informal project, and most of the work took place on 10 and 11 December
   - The five auxiliary audit scripts sit at the root of the development repository. Here they are in
     `research/R003-Obukhov-Critical/scripts/`.
   - The extract contains the project as of the merge described in §16 of the project README, plus the 12 Astra files
-    of §17 (Lean-verified global existence and uniqueness; not yet reviewed by experts). Other later work in the
+    of §17. Other later work in the
     development repository is not included.
 - **Contributing.** The contributor rules are in [AGENTS.md](AGENTS.md).
 - **License and citation.** The license is Apache-2.0 ([LICENSE](LICENSE)). To cite this work, see [CITATION.cff](CITATION.cff).
