@@ -6,7 +6,8 @@ This is an informal side project. It collects Lean 4 proofs, numerical experimen
 open question, produced by AI agents under the direction of Jingci Ma. **Update, 11 December 2026:** the repository
 now contains a Lean-verified proof of global existence and uniqueness for every datum in the critical space
 (`KZ_critical`, see below), a statement matching the Kiselev–Zlatoš question. It has not yet been reviewed by experts,
-and nobody has yet written the argument out as an informal proof. The earlier Lean results (partial answers,
+and the only informal account of the argument is a sketch written by an agent from the Lean source
+([`notes/AstraGlobalSketch.md`](research/R003-Obukhov-Critical/notes/AstraGlobalSketch.md)). The earlier Lean results (partial answers,
 continuation criteria and necessary conditions) are kept below. No mathematician has reviewed the work. See [How this was made](#how-this-was-made).
 
 ## The question
@@ -127,7 +128,8 @@ under hypotheses that the numerics check only after the fact.
 
 ## What is still missing
 
-- Expert review of the global result above, and a written informal proof of it. Until then it should be read as a
+- Expert review of the global result above, and a full informal proof of it written by a person. A step-by-step
+  sketch mapped to the Lean lemmas is in [`notes/AstraGlobalSketch.md`](research/R003-Obukhov-Critical/notes/AstraGlobalSketch.md). Until then it should be read as a
   machine-checked claim, not as an accepted theorem.
 - Before the Astra files were added, this section said that either of two bounds would settle global regularity:
   a bound on the positive part of the terminal trace, or a bound on the negative exposures uniform in j. The Astra
