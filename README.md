@@ -1,6 +1,6 @@
-# Lean formalization of progress on critical-space regularity for the inviscid Obukhov model
+# Critical Regularity for the Inviscid Obukhov Model: A Lean Formalization
 
-[![Lean verification](https://github.com/Jingci-Ma/obukhov-critical-regularity-progress-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Jingci-Ma/obukhov-critical-regularity-progress-lean/actions/workflows/lean.yml)
+[![Lean verification](https://github.com/Jingci-Ma/obukhov-critical-regularity-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Jingci-Ma/obukhov-critical-regularity-lean/actions/workflows/lean.yml)
 
 This is an informal side project. It collects Lean 4 proofs, numerical experiments and written arguments about one
 open question, produced by AI agents under the direction of Jingci Ma. **Update, 11 December 2026:** the repository
@@ -54,7 +54,7 @@ audit for 1875 theorem declarations, 271 of them required by name, including the
 - The key step is `extend_critical`: every solution on a half-open interval [0, T) extends past T, with no sign or
   decay hypothesis. It combines the terminal-trace results below with new arguments in `Obukhov/Astra*.lean`.
 - The definitions these statements use (`L2`, `F`, `Xrhs`, `Hnorm2`, `KZSol`) are the ones used by every other result
-  on this page; they were not changed. The proofs were written by ChatGPT (see [How this was made](#how-this-was-made)).
+  on this page; they were not changed. The proofs were written by OpenAI Codex (6.3 Astra) (see [How this was made](#how-this-was-made)).
   Lean checks the statements as written. Whether they match the question as Kiselev and Zlatoš meant it is a
   judgment made in this repository's review, recorded in `research/R003-Obukhov-Critical/README.md` §17.
 

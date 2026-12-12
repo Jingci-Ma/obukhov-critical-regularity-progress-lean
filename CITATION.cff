@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Lean formalization of progress on critical-space regularity for the inviscid Obukhov model"
+title: "Critical Regularity for the Inviscid Obukhov Model: A Lean Formalization"
 type: software
 authors:
   - family-names: Ma
@@ -14,7 +14,7 @@ abstract: >-
   Codex (6.3 Astra), both from OpenAI. Jingci Ma directed the work: chose the problem and the directions the agents pursued, set
   the verification rules and decided what the release contains. Lean checks the formal statements. No mathematician
   has reviewed the work.
-repository-code: "https://github.com/Jingci-Ma/obukhov-critical-regularity-progress-lean"
+repository-code: "https://github.com/Jingci-Ma/obukhov-critical-regularity-lean"
 license: Apache-2.0
 keywords:
   - Obukhov model

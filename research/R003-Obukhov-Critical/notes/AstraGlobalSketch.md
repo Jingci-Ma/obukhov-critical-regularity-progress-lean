@@ -152,12 +152,18 @@ shell reaches \(B\). Step 5 shows this is impossible.
 Take a record at shell \(k+4\), time \(r\), value \(M\) larger than \(2B\) and \(2Be^{D}\), where
 \(D\) is a constant depending only on \(\mu\).
 
-- **Older cap** (`older_cap`, with `block_derivative`, `block_cap`). After \(x_k\) has flipped, the
-  four-shell energy \(x_{k+1}^2+\mu x_{k+2}^2+\mu^2x_{k+3}^2+\mu^3x_{k+4}^2\) is nonincreasing, so
-  \(-x_{k+1},-x_{k+2}\le (2/\sqrt\mu)M\) up to the record time.
+- **Older cap** (`older_cap`, with `block_derivative`, `block_cap`). On \([p,r]\) with
+  \(p=s_{k+2}\), the four-shell energy \(x_{k+1}^2+\mu x_{k+2}^2+\mu^2x_{k+3}^2+\mu^3x_{k+4}^2\) has
+  derivative \(2x_k\,x_{k+1}^2-2\mu^4x_{k+4}\,x_{k+5}^2\). Both terms are \(\le0\) because of two
+  sign conditions at the two ends of the block: the left shell has flipped, \(x_k\le0\) from \(p\) on
+  (`forward_nonpos`), and the right shell is positive, \(x_{k+4}>0\), which holds at the record time
+  \(r\) and therefore on all of \([p,r]\) by `backward_pos`. So the block energy is nonincreasing.
+  At \(p\) it is at most \(4M^2\), since \(0\le x_{k+1},x_{k+2},x_{k+3},x_{k+4}\le M\) there, and
+  hence \(-x_{k+1},-x_{k+2}\le (2/\sqrt\mu)M\) on \([p,r]\).
 - **Large driver** (`pair_derivative`, `large_driver`). From \(l=s_{k+4}\) (where \(x_{k+4}=B\))
   until the first time \(q\) at which \(x_{k+4}=M/2\), the pair energy \(x_{k+3}^2+\mu x_{k+4}^2\)
-  is nonincreasing (because \(x_{k+2}\le0\) by then), so \(x_{k+3}\ge cM\) with
+  is nonincreasing (its derivative is \(2x_{k+2}x_{k+3}^2-2\mu^2x_{k+4}x_{k+5}^2\), with
+  \(x_{k+2}\le0\) after its flip and \(x_{k+4}>0\) as above), so \(x_{k+3}\ge cM\) with
   \(c=\sqrt{3\mu}/2\).
 - **Short hot time** (`hot_duration`). Differentiating \(w-(A/c)a\) with \(w=-x_{k+2}\),
   \(a=x_{k+3}\) gives a derivative at least \(\mu c^2M^2\), so \(M(q-l)\le D\).
