@@ -201,7 +201,6 @@ pipeline on every push (`.github/workflows/lean.yml`).
 >
 > — Jingci Ma
 
-This is an informal side project, and most of the work took place on 10 and 11 December 2026.
 
 **Who did what**
 - **Jingci Ma** made the decisions above; the agents wrote the mathematics and the Lean code. Other decisions:
