@@ -1572,9 +1572,9 @@ The chain proves the following for 0 < μ < 1. A critical solution that cannot b
 
 **What is still missing.** For arbitrary critical data, a terminal trace that is unbounded above still has to be ruled out. Stage 11 gives a different sufficient condition, a bound on the negative exposures that is uniform in j, and that bound is not proved either. The Kiselev–Zlatoš question remains open.
 
-## 17. Global well-posedness for all critical data (ChatGPT 6.3 Astra, added 2026-12-11)
+## 17. Global well-posedness for all critical data (OpenAI Codex (6.3 Astra), added 2026-12-11)
 
-On 2026-12-11 Jingci Ma ran ChatGPT 6.3 Astra on top of the terminal-trace results. It produced 12 Lean files `Obukhov/Astra*.lean`, about 1,150 lines. They are added here unchanged. The model's other commits of the same day (further continuation criteria for two-anchor, split-pair and negative-pair budgets) are not part of this release.
+On 2026-12-11 Jingci Ma ran OpenAI Codex (6.3 Astra) on top of the terminal-trace results. It produced 12 Lean files `Obukhov/Astra*.lean`, about 1,150 lines. They are added here unchanged. The other commits of the same day on that line of work (ChatGPT Dot; further continuation criteria for two-anchor, split-pair and negative-pair budgets) are not part of this release.
 
 **Headline theorems.**
 - `Obukhov.Astra.global_critical`: for 0 < μ < 1 and every Z0 ∈ ℓ² there is Z : ℝ → ℓ² with Z(0) = Z0 and Z'(t) = F_μ(Z(t)) (derivative in ℓ², within [0,∞)) for every t ≥ 0.

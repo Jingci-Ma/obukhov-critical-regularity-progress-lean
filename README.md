@@ -4,8 +4,8 @@
 
 This is an informal side project. It collects Lean 4 proofs, numerical experiments and written arguments about one
 open question, produced by AI agents under the direction of Jingci Ma. **Update, 11 December 2026:** the repository
-now contains a Lean-verified proof of a statement matching the Kiselev–Zlatoš critical question: every datum in the
-critical space gives a unique global solution (`KZ_critical`, see below). It has not yet been reviewed by experts,
+now contains a Lean-verified proof of global existence and uniqueness for every datum in the critical space
+(`KZ_critical`, see below), a statement matching the Kiselev–Zlatoš question. It has not yet been reviewed by experts,
 and nobody has yet written the argument out as an informal proof. The earlier Lean results (partial answers,
 continuation criteria and necessary conditions) are kept below. No mathematician has reviewed the work. See [How this was made](#how-this-was-made).
 
@@ -207,7 +207,7 @@ It is an informal project, and most of the work took place on 10 and 11 December
 - **Jingci Ma** made the decisions above; the agents wrote the mathematics and the Lean code. Other decisions:
   - Ran ChatGPT and OpenAI Codex on separate branches, in parallel with Claude's later stages. They produced two
     independent Lean proofs of the nonnegative-shell result. After Claude's review, Jingci Ma merged the ChatGPT chain,
-    which carries one of them. The Codex proof is not included in this release.
+    which carries one of them. That earlier Codex proof is not included; later Codex work (the Astra files below) is.
   - Pinned Lean 4.24.0 and this Mathlib revision, and required a checkpoint on its own branch after every stage and
     records that keep verification runs that were executed apart from runs that are only cited.
 - **Claude Code with Claude Opus 5.5 (Anthropic)**, working in a Linux cloud container, prepared the survey and wrote
@@ -218,10 +218,12 @@ It is an informal project, and most of the work took place on 10 and 11 December
   10 independent extension" through "Relative physical tail at the remaining-time scale". Its branches were committed
   from Jingci Ma's account. Exact model versions for the Dot runs were not verified. ChatGPT also reviewed drafts of
   this release, and its corrections are included.
-- **ChatGPT 6.3 Astra** wrote the 12 files `Obukhov/Astra*.lean`, which prove global well-posedness for all
+- **OpenAI Codex (6.3 Astra)** wrote the 12 files `Obukhov/Astra*.lean`, which prove global well-posedness for all
   critical data on top of the terminal-trace results. Claude checked the statements against the definitions and the
   Kiselev–Zlatoš question, rebuilt them from source and ran the axiom audit; no person has reviewed the argument.
-- **OpenAI Codex** produced a separate proof of the nonnegative-shell result, which is not included in this release.
+- **OpenAI Codex**, in an earlier and separate run, produced an independent proof of the nonnegative-shell result
+  (nonnegative coordinates arbitrarily far out). That proof is not included; the ChatGPT proof of the same result is.
+  It is a different piece of work from the Astra files above, which are included.
 
 **The working loop**
 1. Jingci Ma names a direction, usually in a sentence, or tells an agent to continue or stop.
@@ -261,7 +263,8 @@ It is an informal project, and most of the work took place on 10 and 11 December
     this repository are the public record of the build and the audit.
   - The five auxiliary audit scripts sit at the root of the development repository. Here they are in
     `research/R003-Obukhov-Critical/scripts/`.
-  - The extract stops at the merge of 2026-12-11 described in §16 of the project README. Later work in the
+  - The extract contains the project as of the merge described in §16 of the project README, plus the 12 Astra files
+    of §17 (Lean-verified global existence and uniqueness; not yet reviewed by experts). Other later work in the
     development repository is not included.
 - **Contributing.** The contributor rules are in [AGENTS.md](AGENTS.md).
 - **License and citation.** The license is Apache-2.0 ([LICENSE](LICENSE)). To cite this work, see [CITATION.cff](CITATION.cff).
