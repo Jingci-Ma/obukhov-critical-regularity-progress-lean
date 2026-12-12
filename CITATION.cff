@@ -6,11 +6,12 @@ authors:
   - family-names: Ma
     given-names: Jingci
 abstract: >-
-  An informal side project. Lean 4 proofs, numerical experiments and written arguments on the question of Kiselev and Zlatos,
-  still open, whether every datum in the critical space H^alpha gives a global solution of the inviscid
-  Obukhov dyadic model. The question is not resolved here. The mathematics, the Lean proofs, the
-  numerical experiments and most of the text were produced by AI agents, Claude (Anthropic) and ChatGPT
-  (OpenAI). Jingci Ma directed the work: chose the problem and the directions the agents pursued, set
+  An informal side project. Lean 4 proofs, numerical experiments and written arguments on the question of Kiselev and Zlatos
+  whether every datum in the critical space H^alpha gives a global solution of the inviscid Obukhov dyadic
+  model. The repository contains a Lean-verified proof of global existence and uniqueness for every datum in
+  H^alpha; it has not yet been reviewed by experts. The mathematics, the Lean proofs, the numerical
+  experiments and most of the text were produced by AI agents: Claude (Anthropic), and ChatGPT and OpenAI
+  Codex (6.3 Astra), both from OpenAI. Jingci Ma directed the work: chose the problem and the directions the agents pursued, set
   the verification rules and decided what the release contains. Lean checks the formal statements. No mathematician
   has reviewed the work.
 repository-code: "https://github.com/Jingci-Ma/obukhov-critical-regularity-progress-lean"
