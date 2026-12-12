@@ -38,14 +38,18 @@ $[0,T)$ that cannot be continued past $T$.
 ## Notation used by the Astra files
 
 The files work with the sign-flipped, index-shifted coordinates
-$$
+
+```math
 x_k(t)=-Z_{k+2}(t)\qquad(\texttt{X Z k t},\ \text{Lean's numbering of }Z),
-$$
+```
+
 so that $x_k>0$ means a negative coordinate of $Z$. Dropping the first two shells makes every
 $x_k$ have two genuine predecessors. In these variables (`X_der`)
-$$
+
+```math
 x_{k+1}'=x_k\,x_{k+1}-\mu\,x_{k+2}^2 .
-$$
+```
+
 Three elementary consequences are used throughout (`X_amp`, `backward_pos`, `forward_nonpos`,
 from the earlier `ahead_le`):
 
@@ -55,9 +59,11 @@ from the earlier `ahead_le`):
    nonnegative stays nonnegative ("a flip is permanent").
 
 The weighted suffix energy is
-$$
+
+```math
 E_k(t)=\sum_{n\ge0}\mu^n x_{k+n}(t)^2\qquad(\texttt{E}\ \text{in AstraGlobal.lean, i.e. }\texttt{frozenTailEnergy}\ \mu\ (k+2)).
-$$
+```
+
 The structure `SuffixLaw` (AstraDichotomy.lean) collects what the argument needs about $E$:
 
 - **peel**: $E_k=x_k^2+\mu E_{k+1}$;
@@ -89,11 +95,13 @@ tails are uniformly small on $[0,T]$, and $\mu^{k+2}E_k$ is such a tail (`scaled
 ## Step 2: windows (AstraSchedule.lean, AstraHits.lean)
 
 Set
-$$
+
+```math
 B=\exp\!\Big(\frac{\pi}{2\sqrt\mu}+1\Big),\qquad
 C^2=\mu\Big(B^2+\frac{\mu}{1-\mu}\Big)+\frac{\mu}{1-\mu},\qquad
 K=\max\Big(TB,\ \frac{\pi}{2\sqrt\mu}+TC\Big)
-$$
+```
+
 (`no_cascade`). `make_windows` builds, for all $j\ge N$, times $h_j<s_j<h_{j+1}<T$ with:
 
 - $h_j$ is the first time $x_j$ reaches $1$, and $s_j$ the first time it reaches $B$
@@ -113,20 +121,26 @@ derivative at a first hit, `Hit.predecessor`).
 ## Step 3: the angle bound (AstraAngle.lean)
 
 This is the analytic core. Let $F,G>0$ with $\mu F<G$, and set
-$$
+
+```math
 \theta(t)=\arctan\frac{\sqrt\mu\,\sqrt{F(t)}}{\sqrt{G(t)-\mu F(t)}}\in\Big[0,\frac\pi2\Big)
 \qquad(\texttt{phase}).
-$$
+```
+
 In the applications $F=E_{j+2}$, $G$ is $E_{j+1}$ or a constant, and with $G=E_{j+1}$ the
 denominator is $|x_{j+1}|$ by the peel identity. `phase_derivative` computes $\theta'$, and
 `phase_rate` shows that, under the sign and size conditions listed in `phase_exposure`,
-$$
+
+```math
 \theta'/\sqrt\mu\ \ge\ u-C\qquad\text{where } u=x_{j+2},\ \ F\le u^2+C^2 .
-$$
+```
+
 Integrating (`phase_exposure`):
-$$
+
+```math
 \int_a^b x_{j+2}\,dt\ \le\ \frac{\pi}{2\sqrt\mu}+(b-a)\,C .
-$$
+```
+
 So on a window where the energy ratio stays in this regime, the exposure of shell $j+2$ is
 bounded by an absolute constant, whatever the size of $x_{j+2}$.
 
@@ -148,7 +162,7 @@ reaches $B$. Step 5 shows this is impossible.
 
 ## Step 5: ordered flips exclude records (AstraOrdered.lean, AstraRecord.lean)
 
-**`no_ordered_records`.** Records and "$x_k(s_{k+2})\le0$ for all $k\ge L$" cannot both hold.
+**`no_ordered_records`.** Records and the condition $x_k(s_{k+2})\le0$ for all $k\ge L$ cannot both hold.
 Take a record at shell $k+4$, time $r$, value $M$ larger than $2B$ and $2Be^{D}$, where
 $D$ is a constant depending only on $\mu$.
 
@@ -174,9 +188,11 @@ $D$ is a constant depending only on $\mu$.
 ## Step 6: energy transfer and the final contradiction (AstraTransfer.lean)
 
 **`transfer_step`.** If $x_i(h_{i+3})>0$ for all $i\ge N$, then
-$$
+
+```math
 E_{j+1}(h_{j+2})\ \le\ \mu\,E_{j+2}(h_{j+3})\qquad(j\ge N).
-$$
+```
+
 Otherwise apply the angle bound on $[h_{j+2},h_{j+3}]$ with the constant
 $G=E_{j+1}(h_{j+2})$: it gives $\int x_{j+2}\le\pi/(2\sqrt\mu)+TC\le K$, against the dose
 $\int_{h_{j+2}}^{h_{j+3}}x_{j+2}>K$ of Step 2.
