@@ -41,8 +41,8 @@ coordinates give global solutions; the difficulty is negative coordinates.
 Lean checks every result in this section, with Lean 4.24.0 and Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`.
 No proof uses `sorry`, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`. GitHub Actions checks
 this on every push to this repository, and the badge at the top shows the latest result. These Lean sources passed
-it here on 11 December 2026: the source scan, a build with warnings treated as errors (2685 jobs) and the axiom
-audit for 1753 theorem declarations, 258 of them required by name.
+it here on 11 December 2026: the source scan, a build with warnings treated as errors (2697 jobs) and the axiom
+audit for 1875 theorem declarations, 271 of them required by name, including the global result below.
 
 **Global well-posedness for all critical data (added 11 December 2026, not yet reviewed by experts)**
 - For every λ > 1 and α > 0 and every datum X(0) ∈ H^α there is a solution that is a Kiselev–Zlatoš solution in
